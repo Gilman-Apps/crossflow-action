@@ -1,0 +1,38 @@
+{
+  "name": "CrossFlow for GitHub",
+  "url": "https://www.gilmanapps.com/docs/crossflow-github",
+  "description": "Zero-source-egress DORA metrics, PR review-queue SLA tracker, and deterministic 10,000-trial Monte Carlo release forecaster by Gilman Apps. Runs 100% locally inside your runner with zero repository contents permission.",
+  "hook_attributes": {
+    "url": "https://webhooks.gilmanapps.com/webhooks/github/crossflow-github",
+    "active": true
+  },
+  "redirect_url": "https://www.gilmanapps.com/docs/crossflow-github?installed=true",
+  "callback_urls": [
+    "https://www.gilmanapps.com/docs/crossflow-github?installed=true"
+  ],
+  "setup_url": "https://www.gilmanapps.com/docs/crossflow-github#setup",
+  "public": true,
+  "default_permissions": {
+    "checks": "write",
+    "statuses": "write",
+    "pull_requests": "read",
+    "deployments": "read",
+    "metadata": "read"
+  },
+  "default_events": [
+    "check_run",
+    "check_suite",
+    "pull_request",
+    "pull_request_review",
+    "deployment_status"
+  ],
+  "gilmanapps_metadata": {
+    "appId": "gilman-github-crossflow-v1",
+    "publisher": "Gilman Apps",
+    "supportEmail": "support@gilmanapps.com",
+    "privacyUrl": "https://www.gilmanapps.com/privacy",
+    "termsUrl": "https://www.gilmanapps.com/terms",
+    "zeroSourceCodePermission": true,
+    "zeroPiiStorage": true
+  }
+}

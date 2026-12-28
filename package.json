@@ -1,0 +1,15 @@
+{
+  "name": "@gilmanapps/crossflow-github",
+  "version": "1.0.0",
+  "private": true,
+  "description": "CrossFlow for GitHub — Zero-Source-Egress DORA Metrics, PR Review SLA & 10,000-Trial Monte Carlo Release Forecast Action",
+  "type": "module",
+  "main": "src/runner.mjs",
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "dependencies": {},
+  "author": "Gilman Apps <support@gilmanapps.com>",
+  "homepage": "https://www.gilmanapps.com/docs/crossflow-github",
+  "license": "MIT"
+}

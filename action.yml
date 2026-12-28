@@ -1,0 +1,116 @@
+name: 'CrossFlow for GitHub — Zero-Egress DORA Metrics, PR SLA & Monte Carlo Forecast'
+description: 'Zero-egress DORA metrics, PR review SLA & 10,000-trial Monte Carlo release forecast computed locally in your runner.'
+author: 'Gilman Apps'
+branding:
+  icon: 'activity'
+  color: 'blue'
+
+inputs:
+  flow-data-json:
+    description: 'Local JSON file path or inline JSON dataset containing deployments, pullRequests, incidents, dailyThroughput, and remainingItems.'
+    required: false
+    default: ''
+  scan-dir:
+    description: 'Local directory to auto-discover crossflow-data.json or dora-metrics.json when flow-data-json is omitted.'
+    required: false
+    default: '.'
+  evaluated-at:
+    description: 'Optional ISO-8601 reference timestamp for deterministic PR SLA and Monte Carlo date calculations.'
+    required: false
+    default: ''
+  window-days:
+    description: 'Rolling analysis window in days for Deployment Frequency and empirical throughput sampling.'
+    required: false
+    default: '30'
+  remaining-items:
+    description: 'Number of remaining backlog items or PRs to forecast for release (overrides flow-data remainingItems when > 0).'
+    required: false
+    default: '0'
+  monte-carlo-trials:
+    description: 'Number of Monte Carlo simulation trials to execute locally in the runner.'
+    required: false
+    default: '10000'
+  monte-carlo-seed:
+    description: 'Deterministic integer PRNG seed ensuring reproducible P50/P85/P95 release forecasts.'
+    required: false
+    default: '20261228'
+  forecast-start-date:
+    description: 'ISO date (YYYY-MM-DD) anchoring Monte Carlo projected release dates (defaults to evaluated-at date).'
+    required: false
+    default: ''
+  pr-first-review-sla-hours:
+    description: 'Maximum target hours from PR creation to first human review before flagging an SLA breach.'
+    required: false
+    default: '24'
+  pr-merge-sla-hours:
+    description: 'Maximum target hours from PR creation to merge before flagging a cycle-time SLA breach.'
+    required: false
+    default: '72'
+  max-change-failure-rate-percent:
+    description: 'Maximum acceptable Change Failure Rate (%) before failing the engineering flow gate.'
+    required: false
+    default: '15'
+  max-lead-time-hours:
+    description: 'Maximum acceptable median Lead Time for Changes (hours) before failing the gate.'
+    required: false
+    default: '168'
+  max-sla-breach-rate-percent:
+    description: 'Maximum acceptable PR SLA breach percentage before failing the gate.'
+    required: false
+    default: '25'
+  repository:
+    description: 'Repository identifier in owner/repo format.'
+    required: false
+    default: ''
+  head-sha:
+    description: 'Head commit SHA associated with this DORA and Monte Carlo run.'
+    required: false
+    default: ''
+  output-dir:
+    description: 'Local runner directory for crossflow-report.json and crossflow-metrics.csv.'
+    required: false
+    default: 'crossflow-reports'
+  fail-on-violation:
+    description: 'Exit non-zero when DORA CFR, lead-time, or PR SLA breach thresholds are exceeded (true/false).'
+    required: false
+    default: 'true'
+
+outputs:
+  passed:
+    description: 'Whether all DORA and PR review SLA policy thresholds passed (true/false).'
+  dora-tier:
+    description: 'Overall DORA performance tier (ELITE, HIGH, MEDIUM, or LOW).'
+  deployment-frequency-per-week:
+    description: 'Measured deployment frequency per week over the rolling window.'
+  lead-time-median-hours:
+    description: 'Median Lead Time for Changes in hours.'
+  change-failure-rate-percent:
+    description: 'Change Failure Rate percentage across deployments.'
+  mttr-median-hours:
+    description: 'Median Time to Restore Service (MTTR) in hours across incidents.'
+  pr-sla-breach-count:
+    description: 'Count of pull requests breaching first-review or merge SLA thresholds.'
+  pr-sla-breach-rate-percent:
+    description: 'Percentage of evaluated pull requests breaching review/merge SLAs.'
+  monte-carlo-p50-days:
+    description: '50th percentile (median) simulated days to complete remaining backlog items.'
+  monte-carlo-p85-days:
+    description: '85th percentile simulated days to complete remaining backlog items.'
+  monte-carlo-p95-days:
+    description: '95th percentile simulated days to complete remaining backlog items.'
+  monte-carlo-p50-date:
+    description: 'Projected ISO release date at P50 confidence.'
+  monte-carlo-p85-date:
+    description: 'Projected ISO release date at P85 confidence.'
+  monte-carlo-p95-date:
+    description: 'Projected ISO release date at P95 confidence.'
+  report-sha256:
+    description: 'Deterministic SHA-256 hex digest of the CrossFlow report payload.'
+  report-path:
+    description: 'Local path to generated crossflow-report.json.'
+  csv-path:
+    description: 'Local path to generated formula-safe RFC-4180 crossflow-metrics.csv.'
+
+runs:
+  using: 'node20'
+  main: 'src/runner.mjs'
